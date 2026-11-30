@@ -1,0 +1,24 @@
+---
+cff-version: 1.2.0
+message: Cite this version of the manuscript and proof archive.
+title: Exact fixed-parameter counting for Cograph Vertex Deletion
+type: software
+authors:
+- name: DannyExperiments
+keywords:
+- fixed-parameter tractability
+- cographs
+- vertex deletion
+- exact graph counting
+- cotrees
+- labeled graphs
+preferred-citation:
+  type: article
+  title: Exact fixed-parameter counting for Cograph Vertex Deletion
+  authors:
+  - name: DannyExperiments
+  doi: 10.5281/zenodo.24666171
+  year: 2026
+version: 1.0.0
+doi: 10.5281/zenodo.24666171
+repository-code: https://github.com/DannyExperiments/cograph-deletion-instance-counting

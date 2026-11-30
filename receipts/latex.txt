@@ -1,0 +1,4 @@
+Tectonic 0.17.0 and cached resources, with a fixed source date epoch.
+Two builds in isolated directories matched the candidate PDF byte for byte.
+The bibliography resolved, the log had no overfull boxes or reference warnings,
+and pdfinfo reported no author metadata. The title page has no author line.

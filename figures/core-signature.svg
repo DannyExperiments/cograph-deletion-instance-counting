@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="300" viewBox="0 0 780 300" role="img" aria-labelledby="title desc">
+  <title id="title">Reconstructing an induced path from the core and a colored signature</title>
+  <desc id="desc">Core U contains vertex 1. The residual path 2–3–4 is a cograph. Color {1} on vertex 2 records its adjacency to the core. Reinserting vertex 1 reconstructs the induced path 1–2–3–4.</desc>
+  <rect width="780" height="300" fill="#f8fafc"/>
+  <rect x="33" y="72" width="163" height="154" rx="12" fill="#eaf0fb" stroke="#8ba7d8"/>
+  <rect x="218" y="72" width="530" height="154" rx="12" fill="#e9f4ef" stroke="#87b8a6"/>
+  <g font-family="system-ui,sans-serif" fill="#10213a">
+    <text x="33" y="35" font-size="22" font-weight="700">A colored residual type detects a reinserted obstruction</text>
+    <text x="52" y="100" font-size="17">Core U = {1}</text>
+    <text x="237" y="100" font-size="17">Residual B = {2, 3, 4}</text>
+    <path stroke="#235885" stroke-width="3" stroke-dasharray="7 6" d="M134 148h150"/>
+    <path stroke="#216957" stroke-width="3" d="M324 148h145m40 0h140"/>
+    <g text-anchor="middle" dominant-baseline="middle" font-size="18">
+      <circle cx="114" cy="148" r="20" fill="#d6e5fd" stroke="#235885" stroke-width="2"/>
+      <circle cx="304" cy="148" r="20" fill="#c9e7dc" stroke="#216957" stroke-width="2"/>
+      <circle cx="489" cy="148" r="20" fill="#fff" stroke="#216957" stroke-width="2"/>
+      <circle cx="669" cy="148" r="20" fill="#fff" stroke="#216957" stroke-width="2"/>
+      <text x="114" y="148">1</text><text x="304" y="148">2</text><text x="489" y="148">3</text><text x="669" y="148">4</text>
+      <text x="304" y="195" font-size="15">Color {1}</text><text x="489" y="195" font-size="15">Color ∅</text><text x="669" y="195" font-size="15">Color ∅</text>
+    </g>
+    <text x="33" y="257" font-size="16">Deleting 1 leaves a cograph. Reinserting 1 restores the dashed edge and exposes a P₄.</text>
+    <text x="33" y="282" font-size="13">The figure shows all edges of this four-vertex example.</text>
+  </g>
+</svg>

@@ -1,0 +1,65 @@
+\documentclass[a4paper,11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\raggedbottom
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88> cmbx10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<5><6><7><8> cmmi8 <9> cmmi9 <10><10.95><12><14.4><17.28><20.74><24.88> cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<5><6><7> cmsy7 <8> cmsy8 <9> cmsy9 <10><10.95><12><14.4><17.28><20.74><24.88> cmsy10}{}
+\newtheorem{theorem}{Theorem}
+\title{Exact fixed-parameter counting for Cograph Vertex Deletion}
+\hypersetup{pdftitle={Exact fixed-parameter counting for Cograph Vertex Deletion}}
+\date{30 November 2026}
+\begin{document}
+\begin{abstract}
+Given \(n\) and \(k\), we compute exactly the number of simple labeled graphs on \([n]\) that become cographs after at most \(k\) vertex deletions. The algorithm takes deterministic \(f(k)n^{O(1)}\) bit time. It uses prescribed deletion sets to expose a bounded core, then counts the residual colored cographs by their small induced-subgraph types.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+A cograph is a graph with no induced four-vertex path, denoted \(P_4\). H\'ebert-Johnson asks in \S5.3, p.~223 of her dissertation for FPT counting of yes-instances of Cograph Vertex Deletion or Feedback Vertex Set in general graphs \cite{hebert}. We answer the cograph clause. Inputs to the counting algorithm are the number of labels \(n\) and the budget \(k\). Every labeled graph with a qualifying deletion contributes one to the total.
+
+\begin{theorem}
+The number of graphs on \([n]\) that become cographs after at most \(k\) deletions can be computed deterministically in \(f(k)n^{O(1)}\) bit operations for a computable function \(f\).
+\end{theorem}
+
+We take \(0\le k\le n\), replacing any larger budget by \(n\). The empty graph has the unique empty deletion witness and is handled by the same algorithm.
+
+\section{Inclusion--exclusion on minimal witnesses}
+For each \(S\subseteq[n]\) of size at most \(k\), let \(E_S\) be the graphs for which \(S\) is an inclusion-minimal cograph deletion set. For a fixed graph, branch on the four vertices of a current induced \(P_4\), stopping at a cograph or the budget. Every minimal witness is reached by a leaf. Indeed, whenever the current deleted set is a proper subset of the desired witness, a current obstruction exists by minimality and meets the witness. Choose one of the witness vertices in that obstruction. A branch starting at the empty set then reaches the entire witness. There are at most \(4^k\) leaves, so any graph belongs to at most \(4^k\) of the events \(E_S\).
+
+Inclusion--exclusion can therefore omit every event family with more than \(4^k\) members. For a nonempty family \(\mathcal F\) of distinct deletion sets, let \(U=\bigcup\mathcal F\). Its size is at most \(k4^k\). Normalize by replacing its labels in increasing order by \([u]\), where \(u=|U|\). Enumerate all nonempty normalized families of at most \(4^k\) subsets of \([u]\), each of size at most \(k\), whose union is \([u]\). If \(I(n,\mathcal F)\) denotes the size of the corresponding intersection of minimal-witness events on a fixed \(n\)-element label set with core \([u]\), the answer is
+\[
+ \sum_{u=0}^{\min\{n,k4^k\}}\binom n u
+ \sum_{\mathcal F}(-1)^{|\mathcal F|+1}I(n,\mathcal F).
+\]
+The sole family for \(u=0\) is \(\{\emptyset\}\). Relabeling shows that \(I(n,\mathcal F)\) is independent of the choice of actual labels, and the increasing bijection sends every labeled family to exactly one normalized family. Pointwise, a graph with \(r>0\) witnesses contributes \(\sum_{i=1}^r (-1)^{i+1}\binom ri=1\), while a graph with zero witnesses contributes zero.
+
+\section{A core and a colored cograph}
+Fix a normalized family. Put \(B=[n]\setminus U\). Every graph in the intersection induces a cograph on \(B\), since \(B\subseteq[n]\setminus S\) for each prescribed \(S\). Enumerate the \(2^{\binom u2}\) possible graph patterns on \(U\). Color each vertex of \(B\) by the subset of \(U\) to which it is adjacent. The core pattern and colored labeled residual determine exactly one graph on \([n]\).
+
+A signature is the set of realized color-preserving isomorphism types of induced subgraphs of the residual on one, two or three vertices. Use the empty type as well when testing for obstructions. For any \(T\subseteq U\), whether \(G[B\cup T]\) contains a \(P_4\) is determined by the signature. Such an obstruction must meet \(T\). For each realized type on \(r\le3\) residual vertices and each choice of \(4-r\) distinct vertices in \(T\), the colors specify all crossing edges, the core pattern specifies edges in \(T\), and the type specifies the residual edges. Test whether that four-vertex graph is a path. Each type is realized by distinct vertices, so every positive test gives a genuine obstruction, and every obstruction appears among the tests.
+
+For each \(S\in\mathcal F\) require absence of an obstruction when \(T=U\setminus S\), and presence for each \(T=(U\setminus S)\cup\{s\}\) with \(s\in S\). These conditions are exactly inclusion-minimality. If a proper subset of \(S\) worked, then padding it to \(S\setminus\{s\}\) for a suitable \(s\) would also work by heredity. The number of types, signatures, and tests is bounded by a function of \(k\).
+
+\section{Counting signatures by cotrees}
+The canonical cotree of a cograph has colored labeled leaves and internal nodes of two kinds, union and join. Each internal node has at least two unordered children, and every internal edge joins opposite kinds. The root of a disconnected graph is a union node with children its connected components. For a connected cograph of size at least two, the complementary graph is disconnected, and the children of the join root are the induced graphs on those components. This decomposition is canonical \cite{bassino}. A colored leaf is the only form at size one, with one choice per color.
+
+When disjoint factors are combined by union or join, the signature of the result retains the internal types from both factors. Every additional type is formed using a nonempty realized type from each factor, with total order at most three, and with all cross edges absent or present respectively. Conversely, each such combination is realized by choosing the two witnesses in their disjoint factors. This computes the exact signature merge and may be iterated for a collection of children.
+
+For \(j\in\{\mathrm{union},\mathrm{join}\}\), keep three tables indexed by size and signature. Let \(C_j(m)\) count a single child admissible under a root of kind \(j\), let \(R_j(m)\) count a full tree rooted at \(j\), and let \(B_j(m)\) count any unordered collection of \(j\)-admissible children combined by operation \(j\). All tables are on a fixed label set of size \(m\). The empty collection gives \(B_j(0)\), and \(C_j(0)=R_j(0)=R_j(1)=0\). At size one \(C_j(1)\) consists of colored leaves. At size \(m\ge2\), \(C_j(m)=R_{\bar j}(m)\) where \(\bar j\) is the opposite kind.
+
+To compute \(R_j(m)\), choose the child containing the least label. If its size is \(t\), then \(1\le t\le m-1\) and there are \(\binom{m-1}{t-1}\) ways to choose its other labels. Combine a signature from \(C_j(t)\) with one from \(B_j(m-t)\), using the merge, and add the product of their counts times the binomial coefficient to the resulting entry. The smallest label singles out exactly one child. Because the other entries used here have smaller sizes, compute both root tables at size \(m\) before updating both child tables and setting \(B_j(m)=C_j(m)+R_j(m)\). The unrestricted residual table on \(m\ge2\) is the sum of both root tables, with the colored-leaf and empty cases as above.
+
+Sum the passing residual signature entries for each enumerated core pattern to give \(I(n,\mathcal F)\). There are \(O(n^2)\) size-split pairs in the recurrence and all signature-space factors depend only on \(k\). The counts for a given size are at most the number of labeled colored graphs, bounded by \(2^{\binom n2+un}\). The intermediate binomial factors and sum over core patterns contribute polynomial bit length in \(n\) and an additive function of \(k\). The signed outer sums have the same kind of bound because the number of families depends only on \(k\). This proves the bit complexity.
+
+\section{Example and scope}
+Take \(U=\{1\}\), residual \(B=\{2,3,4\}\) with edges \(23,34\), and give vertex 2 color \(\{1\}\) while 3 and 4 have empty color. The size-three signature contains a colored \(P_3\) with its colored endpoint at 2. With \(T=\{1\}\) this type detects the path \(1-2-3-4\). At \(T=\emptyset\) there is no obstruction. Thus the family \(\{\{1\}\}\) passes precisely the two required tests in this example.
+
+The thesis provides the prescribed-deletion-set counting framework \cite{hebert}. Bounded search for a deletion set in a supplied graph and canonical cotree counting are known \cite{jansen,bassino}. The algorithm supplies exact counts under simultaneous deletion and minimality constraints by the bounded core and the small colored-type recurrence. The companion replay checks only small labeled inputs. The theorem and proof apply at every size. General-graph Feedback Vertex Set is outside the stated result.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

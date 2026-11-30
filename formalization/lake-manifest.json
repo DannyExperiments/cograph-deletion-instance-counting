@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "cograph_deletion_instance_counting",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

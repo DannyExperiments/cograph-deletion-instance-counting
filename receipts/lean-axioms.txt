@@ -1,0 +1,2 @@
+'CographCounting.oneReinsertionDetects' does not depend on any axioms
+'CographCounting.residualTypeSize' depends on axioms: [propext, Quot.sound]
